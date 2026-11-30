@@ -14,7 +14,7 @@ public final class ShadowClient implements ClientModInitializer {
  @Override public void onInitializeClient(){
   Modules.registerAll(MODULES); CONFIG.load(MODULES);
   ClientCommandRegistrationCallback.EVENT.register((dispatcher,registryAccess)->
-   dispatcher.register(literal("shadow").executes(context->{Minecraft.getInstance().setScreen(new ClickGuiScreen());return 1;})));
+   dispatcher.register(literal("shadow").executes(context->{Minecraft.getInstance().gui.setScreen(new ClickGuiScreen());return 1;})));
  }
  public static void saveConfig(){CONFIG.save(MODULES);}
 }
