@@ -11,7 +11,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public final class ShadowClient implements ClientModInitializer {
     public static final ModuleRegistry MODULES = new ModuleRegistry();
@@ -27,8 +26,8 @@ public final class ShadowClient implements ClientModInitializer {
         ModuleKeybinds.register(MODULES);
         openGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.shadowclient.open_gui",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                InputConstants.Type.KEYBOARD,
+                344,
                 KEY_CATEGORY
         ));
 
