@@ -1,5 +1,6 @@
 package com.shadowclient.config;
-import com.google.gson.*; import com.shadowclient.module.*; import java.io.IOException; import java.nio.file.*;
+import com.google.gson.*; import com.shadowclient.module.*;
+import com.shadowclient.module.Module; import java.io.IOException; import java.nio.file.*;
 public final class ConfigManager{
  private static final Gson GSON=new GsonBuilder().setPrettyPrinting().create();
  private final Path file=Path.of("config","shadowclient.json");
