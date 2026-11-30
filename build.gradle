@@ -6,8 +6,11 @@ dependencies {
  minecraft "com.mojang:minecraft:${project.minecraft_version}"
  implementation "net.fabricmc:fabric-loader:${project.loader_version}"
  implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+ testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+ testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 loom { splitEnvironmentSourceSets(); mods { shadowclient { sourceSet sourceSets.main; sourceSet sourceSets.client } } }
 processResources { inputs.property "version", project.version; filesMatching("fabric.mod.json") { expand "version": project.version } }
 tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = "UTF-8" }
+tasks.withType(Test).configureEach { useJUnitPlatform() }
 java { sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25; withSourcesJar() }
