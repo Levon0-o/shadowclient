@@ -3,14 +3,13 @@ package com.shadowclient;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.shadowclient.config.ConfigManager;
 import com.shadowclient.gui.ClickGuiScreen;
-import com.shadowclient.module.Module;
 import com.shadowclient.module.ModuleRegistry;
 import com.shadowclient.module.Modules;
+import com.shadowclient.module.ModuleKeybinds;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
 public final class ShadowClient implements ClientModInitializer {
@@ -24,6 +23,7 @@ public final class ShadowClient implements ClientModInitializer {
     public void onInitializeClient() {
         Modules.registerAll(MODULES);
         CONFIG.load(MODULES);
+        ModuleKeybinds.register(MODULES);
         openGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.shadowclient.open_gui",
                 InputConstants.Type.KEYBOARD,
@@ -37,13 +37,7 @@ public final class ShadowClient implements ClientModInitializer {
                     client.gui.setScreen(new ClickGuiScreen());
                 }
             }
-            for (Module module : MODULES.all()) {
-                int code = module.keyCode();
-                if (code != InputConstants.UNKNOWN.getValue()) {
-                    // Module key mappings are handled by the shared key polling layer.
-                    ModuleKeybinds.tick(client, module);
-                }
-            }
+            ModuleKeybinds.tick();
         });
     }
 
