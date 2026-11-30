@@ -23,7 +23,7 @@ Fabric client utility project targeting **Minecraft Java 26.3**.
 
 ## Build
 
-Install JDK 25, then run `./gradlew build` (Windows: `gradlew.bat build`). Output is in `build/libs/`.
+Install JDK 25 and Gradle 9.8.2, then run `gradle build --no-daemon`. Output is in `build/libs/`. The Gradle wrapper scripts are not included yet.
 
 Install Fabric Loader for Minecraft 26.3, copy the built jar into the instance `mods` directory, launch and run `/shadow`.
 
